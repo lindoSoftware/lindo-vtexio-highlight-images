@@ -11,6 +11,22 @@
 | gap?        | Espacion entre cucardas      | `Number`          | 6                   |
 | imageExtension?   | Extension de imagen          | `png | jpeg`         | png                |
 | maxWidth?   | Width maximo para la cucarda         | `string`         | 60px                |
+| srcTemplate?   | URL de la imagen con `{type}` (`offer`, `teaser` o `cluster`), `{name}` (texto entre paréntesis de la promo, o id de la colección) y `{ext}` (`imageExtension`). Sin template se usa `/arquivos/<nombre>.<ext>` de la cuenta (`cluster-<id>` para las colecciones) | `string` | - |
+| collectionPick?   | Qué colección destacada mostrar si el producto tiene varias | `first | last` | first |
+
+### Imágenes fuera de /arquivos
+
+Si la marca ya tiene sus cucardas en otro host, el theme lo indica con `srcTemplate`. Ejemplo de modomarket,
+que las tiene como `m-cluster-179.png` y `m-offer-<nombre>.png`:
+
+```json
+"highlight-images": {
+  "props": {
+    "srcTemplate": "https://static.modomarket.com/assets/hight-light/m-{type}-{name}.{ext}",
+    "collectionPick": "last"
+  }
+}
+```
 
 
 ## Usar app combinada con stack-layout (app de vtex para posicionar en el top sobre cualquier bloque).
