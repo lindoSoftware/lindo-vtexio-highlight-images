@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-09
+
 ### Added
 - `srcTemplate` prop to load badges from another host (`{type}`, `{name}`, `{ext}`); `/arquivos` stays the default.
 - `collectionPick` prop to show the first or the last highlighted collection.
