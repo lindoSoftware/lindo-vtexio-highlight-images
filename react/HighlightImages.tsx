@@ -1,7 +1,6 @@
 import React from 'react'
 import { useProduct } from 'vtex.product-context'
-import { getHighlights } from './helpers/highlight'
-import { FILES_PATH } from './utils/config'
+import { buildHighlightSrc, getHighlights } from './helpers/highlight'
 import { useSearchProduct } from './hooks/useSearchProduct'
 import { Product } from 'vtex.product-context/react/ProductTypes'
 
@@ -10,13 +9,17 @@ type HighlightImagesProps = {
   gap?: number
   imageExtension?: 'png' | 'jpeg'
   maxWidth?: string
+  srcTemplate?: string
+  collectionPick?: 'first' | 'last'
 }
 
 const HighlightImages = ({
   types = ['offer', 'teaser', 'collection'],
   gap = 6,
   imageExtension = 'png',
-  maxWidth = '60px'
+  maxWidth = '60px',
+  srcTemplate,
+  collectionPick = 'first',
 }: HighlightImagesProps) => {
   const productContext = useProduct()
 
@@ -26,14 +29,14 @@ const HighlightImages = ({
 
   if (!product || error) return null
 
-  const highlights = getHighlights(data?.product, types)
+  const highlights = getHighlights(data?.product, types, collectionPick)
 
   if (!highlights.length) return null
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: `${gap}px` }}>
       {highlights.map((hl, idx) => {
-        const src = `${FILES_PATH}/${hl.name}.${imageExtension}`
+        const src = buildHighlightSrc(hl, srcTemplate, imageExtension)
         return hl.name &&
           (
             <img
